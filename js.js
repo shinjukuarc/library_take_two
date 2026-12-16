@@ -1,4 +1,7 @@
+//array containing all book objects
 let library = []
+//funcs setup
+//Book constructor func
 function Book(title, author, pages, read) {
     this.title = title 
     this.author = author
@@ -6,12 +9,18 @@ function Book(title, author, pages, read) {
     this.read = read
     this.id = crypto.randomUUID()
 }
+//add changeStatus (read status) as a method, which toggles/inverses the value of read property in the array
+Book.prototype.changeStatus = function() {
+    this.read = !this.read
+}
+//uses constructor then pushes the new book object and pass it to displayLastBook func
 function addToLibrary(title, author, pages, read) {
     const bookObj = new Book(title, author, pages, read)
     library.push(bookObj)
-    displayBook(bookObj)
+    displayLastBook(bookObj)
 }
-function displayBook(bookObj) {
+//uses multiple funcs to create elements and containers then append them into the display, displaying elements
+function displayLastBook(bookObj) {
     //creating containers and elements
     const containers = containerCreation()
     const displayDetails = displayCreation(bookObj)
@@ -76,7 +85,7 @@ function actionsCreation(bookObj, book, displayReadStatus) {
     changeStatus.classList.add('change-Status')
     changeStatus.addEventListener('click', ()=> {
         //change in array
-        bookObj.read = !bookObj.read
+        bookObj.changeStatus()
         //change in display
         displayReadStatus.classList.toggle('read')
         displayReadStatus.classList.toggle('not-read')
@@ -88,11 +97,14 @@ function actionsCreation(bookObj, book, displayReadStatus) {
     }
 }
 
-//
+//---------
+//main code
+//---------
 
 const form = document.querySelector('form')
 const submitBtn = document.querySelector('#submit-form')
 const books = document.querySelector('.books')
+
 submitBtn.addEventListener('click', (e)=> {
     e.preventDefault()
     const title = document.querySelector('#input-title')
