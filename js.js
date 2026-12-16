@@ -12,13 +12,32 @@ function addToLibrary(title, author, pages, read) {
     displayBook(bookObj)
 }
 function displayBook(bookObj) {
+    //creating containers and elements
+    const containers = containerCreation()
+    const displayDetails = displayCreation(bookObj)
+    const displayActions = actionsCreation(bookObj, containers.book, displayDetails.displayReadStatus)
+    //appending process
+    containers.bookDetails.append(displayDetails.displayTitle, displayDetails.displayAuthor, displayDetails.displayPages, displayDetails.displayReadStatus)
+    containers.bookActions.append(displayActions.removeBook, displayActions.changeStatus)
+    containers.book.append(containers.bookDetails, containers.bookActions)
+    books.append(containers.book)
+}
+
+function containerCreation() {
     const book = document.createElement('div')
     book.classList.add('book')
     const bookDetails = document.createElement('div')
     bookDetails.classList.add('book-details')
     const bookActions = document.createElement('div')
     bookActions.classList.add('book-actions')
-    
+
+    return {
+        book,
+        bookDetails,
+        bookActions
+    }
+}
+function displayCreation(bookObj) {
     const displayTitle = document.createElement('div')
     displayTitle.classList.add('display-title')
     displayTitle.textContent = bookObj.title
@@ -36,6 +55,14 @@ function displayBook(bookObj) {
     bookObj.read ? displayReadStatus.classList.add('read') : displayReadStatus.classList.add('not-read')
     displayReadStatus.textContent = bookObj.read ? 'read' : 'not yet read'
 
+    return {
+        displayTitle,
+        displayAuthor,
+        displayPages,
+        displayReadStatus
+    }
+}
+function actionsCreation(bookObj, book, displayReadStatus) {
     const removeBook = document.createElement('button')
     removeBook.classList.add('remove')
     removeBook.addEventListener('click', ()=> {
@@ -55,17 +82,11 @@ function displayBook(bookObj) {
         displayReadStatus.classList.toggle('not-read')
         displayReadStatus.textContent = bookObj.read ? 'read' : 'not yet read'
     })
-
-    bookDetails.append(displayTitle, displayAuthor, displayPages, displayReadStatus)
-    bookActions.append(removeBook, changeStatus)
-    book.append(bookDetails, bookActions)
-    books.append(book)
+    return {
+        changeStatus,
+        removeBook
+    }
 }
-
-function containerCreation() {}
-function displayCreation() {}
-function actionsCreation() {}
-function appendingDataIntoContainer() {}
 
 //
 
