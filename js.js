@@ -1,5 +1,5 @@
 //array containing all book objects
-let library = []
+let library = [new Book('The dune', 'whoever', 455, true), new Book('The whatever', 'whoever', 999, false)]
 //funcs setup
 //Book constructor func
 function Book(title, author, pages, read) {
@@ -30,6 +30,10 @@ function displayLastBook(bookObj) {
     containers.bookActions.append(displayActions.removeBook, displayActions.changeStatus)
     containers.book.append(containers.bookDetails, containers.bookActions)
     books.append(containers.book)
+}
+//does starting operations for the web (directly after loading the web), for now, all it does is just load books already registered
+function startOperations(library) {
+    library.forEach(bookObj => displayLastBook(bookObj))
 }
 
 function containerCreation() {
@@ -78,7 +82,8 @@ function actionsCreation(bookObj, book, displayReadStatus) {
         //remove from display
         book.remove()
         //remove from array
-        library = library.filter(el=> el.id !== bookObj.id)
+        const index = library.findIndex(el=> el.id === bookObj.id)
+        library.splice(index,1)
     })
 
     const changeStatus = document.createElement('button')
@@ -104,6 +109,8 @@ function actionsCreation(bookObj, book, displayReadStatus) {
 const form = document.querySelector('form')
 const submitBtn = document.querySelector('#submit-form')
 const books = document.querySelector('.books')
+
+startOperations(library)
 
 submitBtn.addEventListener('click', (e)=> {
     e.preventDefault()
