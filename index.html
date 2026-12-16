@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
+    <title>Library</title>
+</head>
+<body>
+    <form class="book-details-input">
+        <div class="form-title">Enter book details</div>
+
+        <label for="input-title">Title</label>
+        <input type="text" id="input-title" required>
+
+        <label for="input-author">Author name</label>
+        <input type="text" id="input-author" required>
+
+        <label for="input-pages">Pages number</label>
+        <input type="number" id="input-pages" min="1" required>
+
+        <fieldset class="input-read-status">
+            <legend>Did you read it?</legend>
+
+            <input type="radio" id="Read" name="read-status" value="true" required>
+            <label for="Read">Yes</label>
+
+            <input type="radio" id="NotRead" name="read-status" value="false">
+            <label for="NotRead">No</label>
+        </fieldset>
+
+        
+
+        <button id="submit-form" type="button">Submit</button>
+    </form>
+
+    <div class="books">
+        
+    </div>
+
+    <script src="./js.js"></script>
+</body>
+</html>

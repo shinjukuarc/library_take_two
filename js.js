@@ -1,0 +1,86 @@
+let library = []
+function Book(title, author, pages, read) {
+    this.title = title 
+    this.author = author
+    this.pages = pages
+    this.read = read
+    this.id = crypto.randomUUID()
+}
+function addToLibrary(title, author, pages, read) {
+    const bookObj = new Book(title, author, pages, read)
+    library.push(bookObj)
+    displayBook(bookObj)
+}
+function displayBook(bookObj) {
+    const book = document.createElement('div')
+    book.classList.add('book')
+    const bookDetails = document.createElement('div')
+    bookDetails.classList.add('book-details')
+    const bookActions = document.createElement('div')
+    bookActions.classList.add('book-actions')
+    
+    const displayTitle = document.createElement('div')
+    displayTitle.classList.add('display-title')
+    displayTitle.textContent = bookObj.title
+
+    const displayAuthor = document.createElement('div')
+    displayAuthor.classList.add('display-author')
+    displayAuthor.textContent = `by ${bookObj.author}`
+    
+    const displayPages = document.createElement('div')
+    displayPages.classList.add('display-pages')
+    displayPages.textContent = `${bookObj.pages} pages`
+    
+    const displayReadStatus = document.createElement('div')
+    displayReadStatus.classList.add('display-readStatus')
+    bookObj.read ? displayReadStatus.classList.add('read') : displayReadStatus.classList.add('not-read')
+    displayReadStatus.textContent = bookObj.read ? 'read' : 'not yet read'
+
+    const removeBook = document.createElement('button')
+    removeBook.classList.add('remove')
+    removeBook.addEventListener('click', ()=> {
+        //remove from display
+        book.remove()
+        //remove from array
+        library = library.filter(el=> el.id !== bookObj.id)
+    })
+
+    const changeStatus = document.createElement('button')
+    changeStatus.classList.add('change-Status')
+    changeStatus.addEventListener('click', ()=> {
+        //change in array
+        bookObj.read = !bookObj.read
+        //change in display
+        displayReadStatus.classList.toggle('read')
+        displayReadStatus.classList.toggle('not-read')
+        displayReadStatus.textContent = bookObj.read ? 'read' : 'not yet read'
+    })
+
+    bookDetails.append(displayTitle, displayAuthor, displayPages, displayReadStatus)
+    bookActions.append(removeBook, changeStatus)
+    book.append(bookDetails, bookActions)
+    books.append(book)
+}
+
+function containerCreation() {}
+function displayCreation() {}
+function actionsCreation() {}
+function appendingDataIntoContainer() {}
+
+//
+
+const form = document.querySelector('form')
+const submitBtn = document.querySelector('#submit-form')
+const books = document.querySelector('.books')
+submitBtn.addEventListener('click', (e)=> {
+    e.preventDefault()
+    const title = document.querySelector('#input-title')
+    const author = document.querySelector('#input-author')
+    const pages = document.querySelector('#input-pages')
+    const readStatus = document.querySelector('input[name="read-status"]:checked')
+
+    addToLibrary(title.value, author.value, +pages.value, readStatus.value === 'true')
+
+    form.reset()
+})
+
