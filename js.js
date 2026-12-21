@@ -117,9 +117,9 @@ submitBtn.addEventListener('click', (e)=> {
     const title = document.querySelector('#input-title')
     const author = document.querySelector('#input-author')
     const pages = document.querySelector('#input-pages')
-    const readStatus = document.querySelector('input[name="read-status"]:checked')
+    const readStatus = document.querySelector('#Read')
 
-    addToLibrary(title.value, author.value, +pages.value, readStatus.value === 'true')
+    addToLibrary(title.value, author.value, +pages.value, readStatus.checked)
 
     form.reset()
 })

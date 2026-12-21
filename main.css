@@ -1,0 +1,161 @@
+:root {
+    /*above form part*/
+    --background: #FEFAF7;
+    --title: #19172F;
+    --title-span: #7142DC;
+    --sub-title: #66677E;
+    --lavender: #EEE5F7;
+    --stat-background: #FFFFFF;
+    --border: #E5DFE9;
+    --soft-accent: #F3EAF4;
+
+    /* Form */
+    --form-background: #FFFFFF;
+    --form-border: #E5DFE9;
+    --form-title: #19172F;
+    --input-background: #FFFFFF;
+    --input-border: #E5DFE9;
+    --input-text: #19172F;
+    --input-placeholder: #66677E;
+    --button-background: #7142DC;
+    --button-text: #FFFFFF;
+    --button-hover: #5E32C5;
+    --checkbox-border: #66677E;
+    --form-accent: #EEE5F7;
+
+    /* Book cards */
+    --card-background: #FFFFFF;
+    --card-border: #E5DFE9;
+    --book-title: #19172F;
+    --book-author: #66677E;
+    --active-filter: #7142DC;
+    --edit-background: #EEE5F7;
+    --read-background: #DDF2B9;
+    --read-text: #176B35;
+    --toread-background: #FFE4AE;
+    --toread-text: #96330F;
+    --delete-background: #FFE5E5;
+    --delete-icon: #DC2626;
+
+}
+body {
+    background-color: var(--background);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/**/
+
+.above-form {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem,2vw,1.8rem);
+}
+.title {
+    color: var(--title);
+    font-size: 3.4rem;
+}
+.title span {
+    color: var(--title-span);
+}
+.sub-title {
+    color: var(--sub-title);
+}
+
+.stat {
+    display: flex;
+    gap: 6rem;
+    width: fit-content;
+    padding: 0.7rem 1.2rem;
+    background-color: var(--stat-background);
+    border: 1px var(--border) solid;
+    border-radius: 12px;
+}
+.no-of-books, .no-of-read, .no-of-toread {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.above-icons {
+    width: 28px;
+    height: 28px;
+}
+
+/*form*/
+form {
+    display: flex;
+    background-color: var(--form-background);
+    border: 1px var(--form-border) solid;
+    border-radius: 12px;
+    align-items: center;
+    padding: 0.8rem 1.2rem;
+    width: fit-content;
+    gap: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.form-title {
+    color: var(--form-title);
+}
+form input {
+    color: var(--input-text);
+    background-color: var(--input-background);
+    border: 1px var(--input-border) solid;
+    border-radius: 8px;
+    padding: 8px;
+}
+form input::placeholder {
+    color: var(--input-placeholder);
+}
+.form-icons {
+    width: 33px;
+    height: 33px;
+}
+form div {
+    display: flex;
+    align-items: center;
+}
+.left-part-cont {
+    gap: 0.3rem;
+}
+.read-cont {
+    gap: 0.2rem;
+}
+.text-input-cont {
+    gap: 0.6rem;
+}
+#input-pages {
+    width: max(5rem,6vw);
+}
+#input-title, #input-author {
+    width: max(10rem,12vw);
+}
+#submit-form {
+    background-color: var(--button-background);
+    color: var(--button-text);
+    transition: background-color 0.4s ease-in, transform 0.4s ease-in;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    border: var(--title-span);
+}
+#submit-form:hover {
+    background-color: var(--button-hover);
+    transform: scale(1.05);
+}
+
+/*book(((s))) container*/
+.books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px,32%));
+    gap: 1.5rem;
+}
+
+/*book*/
+.book {
+    background-color: var(--card-background);
+    border: 1px var(--card-border);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    padding: 1.2rem;
+    
+}

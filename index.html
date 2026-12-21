@@ -4,34 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="main.css">
     <title>Library</title>
 </head>
 <body>
+
+    <div class="above-form">
+        <div class="text">
+            <div class="title">My <span>Library</span></div>
+        <div class="sub-title">Keeping track of your books in one place</div>
+        </div>
+        <div class="stat">
+            <div class="no-of-books">
+                <img class="above-icons" src="./assets/icons/book.svg" alt="book icon">
+                <div id="no-of-books">xx books</div>
+            </div>
+            <div class="no-of-read">
+                <img class="above-icons" src="./assets/icons/checkmark.svg" alt="checkmark icon">
+                <div id="no-of-read">xx read</div>
+            </div>
+            <div class="no-of-toread">
+                <img class="above-icons" src="./assets/icons/filled-bookmark.svg" alt="bookmark icon">
+                <div id="no-of-toread">xx to read</div>
+            </div>
+            
+        </div>
+    </div>
+
     <form>
-        <div class="form-title">Enter book details</div>
-
-        <label for="input-title">Title</label>
-        <input type="text" id="input-title" required>
-
-        <label for="input-author">Author name</label>
-        <input type="text" id="input-author" required>
-
-        <label for="input-pages">Pages number</label>
-        <input type="number" id="input-pages" min="1" required>
-
-        <fieldset class="input-read-status">
-            <legend>Did you read it?</legend>
-
-            <input type="radio" id="Read" name="read-status" value="true" required>
-            <label for="Read">Yes</label>
-
-            <input type="radio" id="NotRead" name="read-status" value="false">
-            <label for="NotRead">No</label>
-        </fieldset>
-
+        <div class="left-part-cont">
+            <img src="./assets/icons/addition.svg" class="form-icons" alt="addition icon">
+            <div class="form-title">Add a New Book</div>
+        </div>
         
+        <div class="text-input-cont">
+            <input type="text" id="input-title" required placeholder="Title">
+            <input type="text" id="input-author" required placeholder="Author">
+            <input type="number" id="input-pages" min="1" required placeholder="Pages">
+        </div>
 
-        <button id="submit-form" type="button">Submit</button>
+        <div class="read-cont">
+            <input type="checkbox" id="Read" name='read-status' value="true">
+            <label for="Read">Read</label>
+        </div>
+        
+        <button id="submit-form" type="button">Add Book</button>
     </form>
 
     <div class="books">
